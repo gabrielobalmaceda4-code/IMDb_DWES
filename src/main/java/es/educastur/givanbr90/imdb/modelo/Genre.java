@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "genres")
@@ -15,7 +17,6 @@ import lombok.ToString;
 @ToString
 public class Genre {
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -23,9 +24,13 @@ public class Genre {
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
+    // Relación muchos a muchos inversa con Movie
+    @ManyToMany(mappedBy = "genres")
+    @ToString.Exclude
+    private Set<Movie> movies = new HashSet<>();
+
     public Genre(String name) {
         this.name = name;
     }
-
-
 }
+
