@@ -1,4 +1,3 @@
-
 package es.educastur.givanbr90.imdb.modelo;
 
 import jakarta.persistence.*;
@@ -7,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-import javax.management.relation.Role;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -55,9 +53,13 @@ public class Movie {
     @ToString.Exclude
     private Set<Genre> genres = new HashSet<>();
 
-    // Relación uno a muchos con Role
+    // Relación uno a muchos inversa con Role
     @OneToMany(mappedBy = "movie")
     @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
-}
 
+    // Relación uno a muchos inversa con Comment
+    @OneToMany(mappedBy = "movie")
+    @ToString.Exclude
+    private Set<Comment> comments = new HashSet<>();
+}
