@@ -10,20 +10,22 @@ import java.util.List;
 // Repositorio para consultar y gestionar las películas
 public interface MovieRepository extends JpaRepository<Movie, Integer> {
 
-    // 5.1a: Obtiene las 10 películas mejor valoradas
-    // En caso de empate, ordena los nombres alfabéticamente
+    // 5.1: Busca las diez películas mejor valoradas
+    // En caso de empate, las ordena alfabéticamente por título.
     List<Movie> findTop10ByOrderByRatingDescNameAsc();
 
-    // 5.1b: Busca películas cuyo título contenga el texto indicado
-    // Ignora mayúsculas y minúsculas y ordena por nombre
+    // 5.2: Busca películas cuyo título contiene el texto indicado
+    // sin distinguir entre mayúsculas y minúsculas.
     List<Movie> findByNameContainingIgnoreCaseOrderByNameAsc(String name);
 
-    // 5.1c: Busca películas pertenecientes a un género por su nombre
-    // Ordena los resultados por valoración descendente
+    // 5.2: Busca películas de un género concreto
+    // ordenadas por valoración descendente.
     List<Movie> findByGenresNameIgnoreCaseOrderByRatingDesc(String genreName);
 
-    // 5.1d: Busca películas aplicando únicamente los filtros recibidos
-    // Los parámetros null hacen que el filtro correspondiente no se aplique
+    // K4: Busca las películas de un director ordenadas por año ascendente.
+    List<Movie> findDistinctByDirectors_IdOrderByYearAsc(Integer directorId);
+
+    // 5.3: Búsqueda avanzada de películas mediante varios filtros opcionales.
     @Query("""
             SELECT DISTINCT m
             FROM Movie m
@@ -43,3 +45,4 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
             @Param("minRating") Float minRating
     );
 }
+

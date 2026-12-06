@@ -8,10 +8,10 @@ import java.util.List;
 // Repositorio para consultar y gestionar los actores
 public interface ActorRepository extends JpaRepository<Actor, Integer> {
 
-    // 5.2a: Busca actores por coincidencia parcial en nombre o apellido
+    // Busca un actor por nombre y apellido, ignorando mayúsculas y minúsculas.
     // Ignora mayúsculas y minúsculas
-    List<Actor> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
-            String first,
-            String last
+    List<Actor> findByFirstNameIgnoreCaseAndLastNameIgnoreCase(
+            String firstName,
+            String lastName
     );
 }

@@ -159,6 +159,13 @@ En las entidades utilizamos anotaciones de Lombok por separado, como `@Getter`, 
 
 Utilizamos `@Transactional(readOnly = true)` en `CatalogoOperaciones` para realizar consultas que necesitan acceder a relaciones `LAZY` mientras la sesión de Hibernate permanece abierta. En `UsuarioOperaciones` utilizamos `@Transactional` para agrupar operaciones de escritura y garantizar su atomicidad. Si intentamos acceder a una colección `LAZY` después de cerrar la sesión, puede producirse una `LazyInitializationException`.
 
+### 7. Por qué utilizamos `Integer` y `Long` para los identificadores
+
+En las entidades originales del catálogo (`Movie`, `Director`, `Genre`, `Actor` y `Role`) utilizamos identificadores `Integer`, porque corresponden a las columnas identificadoras del modelo y de las tablas originales.
+
+En las entidades propias de la aplicación (`User`, `Comment` y `MovieList`) utilizamos `Long`, que ofrece un rango de valores mayor y permite disponer de más identificadores si la aplicación crece.
+
+Los dos tipos son compatibles con JPA y se utilizan como identificadores generados automáticamente mediante `GenerationType.IDENTITY`.
 ### Limitaciones
 
 - Esta entrega se centra en el modelo de entidades JPA, los repositorios y las comprobaciones mediante consola.
@@ -167,4 +174,3 @@ Utilizamos `@Transactional(readOnly = true)` en `CatalogoOperaciones` para reali
 ## Uso de IA
 
 Se ha utilizado ChatGPT como herramienta de apoyo durante el desarrollo para resolver dudas sobre JPA, Spring Data, las relaciones entre entidades, las consultas de los repositorios y la configuración de MariaDB. También se ha utilizado para revisar errores, comprender las decisiones de mapeo y organizar la documentación. El código se ha integrado y comprobado en el entorno de desarrollo del proyecto.
-

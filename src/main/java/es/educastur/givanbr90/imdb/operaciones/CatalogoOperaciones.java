@@ -14,6 +14,7 @@ public class CatalogoOperaciones {
     private final MovieRepository movieRepository;
     private final ActorRepository actorRepository;
     private final DirectorRepository directorRepository;
+    private final RoleRepository roleRepository;
 
     // 6.1a: Muestra la ficha de una película con sus relaciones
     @Transactional(readOnly = true)
@@ -36,14 +37,16 @@ public class CatalogoOperaciones {
                 System.out.print(g.getName() + " | "));
         System.out.println();
 
-        System.out.println("  Total de papeles en reparto: " + m.getRoles().size());
+        // K2: Obtiene todos los papeles de la película ordenados por apellido del actor.
+        var reparto = roleRepository
+                .findByMovie_IdOrderByActor_LastNameAscActor_FirstNameAsc(movieId);
 
-        m.getRoles().stream()
-                .limit(5)
-                .forEach(r ->
-                        System.out.println("    - " + r.getActor().getFirstName() + " "
-                                + r.getActor().getLastName() + " como "
-                                + r.getCharacterName()));
+        System.out.println("  Total de papeles en reparto: " + reparto.size());
+
+        reparto.forEach(r ->
+                System.out.println("    - " + r.getActor().getFirstName() + " "
+                        + r.getActor().getLastName() + " como "
+                        + r.getCharacterName()));
     }
 
     // 6.1b: Muestra la filmografía de un director
@@ -54,10 +57,14 @@ public class CatalogoOperaciones {
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Director no encontrado: " + directorId));
 
-        System.out.println("Director: " + d.getFirstName() + " "
-                + d.getLastName() + " (" + d.getMovies().size() + " películas)");
+        // K4: Obtiene las películas del director ordenadas por año de estreno.
+        var peliculas = movieRepository
+                .findDistinctByDirectors_IdOrderByYearAsc(directorId);
 
-        d.getMovies().forEach(m ->
+        System.out.println("Director: " + d.getFirstName() + " "
+                + d.getLastName() + " (" + peliculas.size() + " películas)");
+
+        peliculas.forEach(m ->
                 System.out.println("  * " + m.getName() + " (" + m.getYear() + ")"));
     }
 
@@ -69,13 +76,46 @@ public class CatalogoOperaciones {
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Actor no encontrado: " + actorId));
 
+        // K3: Obtiene los papeles del actor ordenados por año de estreno.
+        var papeles = roleRepository
+                .findByActor_IdOrderByMovie_YearAsc(actorId);
+
         System.out.println("Actor: " + a.getFirstName() + " "
                 + a.getLastName() + " [" + a.getGender() + "] ("
-                + a.getRoles().size() + " papeles)");
+                + papeles.size() + " papeles)");
 
-        a.getRoles().forEach(r ->
+        papeles.forEach(r ->
                 System.out.println("  * " + r.getMovie().getName()
                         + " (" + r.getMovie().getYear() + ") -> "
                         + r.getCharacterName()));
     }
+
+    // K3: Busca a Kevin Bacon por nombre y apellido y muestra su filmografía.
+    @Transactional(readOnly = true)
+    public void mostrarFilmografiaKevinBacon() {
+
+        Actor kevinBacon = actorRepository
+                .findByFirstNameIgnoreCaseAndLastNameIgnoreCase("Kevin", "Bacon")
+                .stream()
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No se ha encontrado a Kevin Bacon"));
+
+        mostrarFilmografiaActor(kevinBacon.getId());
+    }
+
+    // Comprobación adicional: Busca a Keanu Reeves y muestra su filmografía.
+    @Transactional(readOnly = true)
+    public void mostrarFilmografiaKeanuReeves() {
+
+        Actor keanuReeves = actorRepository
+                .findByFirstNameIgnoreCaseAndLastNameIgnoreCase("Keanu", "Reeves")
+                .stream()
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No se ha encontrado a Keanu Reeves"));
+
+        mostrarFilmografiaActor(keanuReeves.getId());
+    }
 }
+
