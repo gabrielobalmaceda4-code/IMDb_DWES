@@ -1,19 +1,28 @@
 package es.educastur.givanbr90.imdb;
 
-import jakarta.persistence.EntityManagerFactory;
-import org.springframework.boot.CommandLineRunner;
+// Imports utilizados en la comprobación temporal de Hibernate.
+// Se conservan comentados por si necesitamos recuperar el diagnóstico.
+// import jakarta.persistence.EntityManagerFactory;
+// import org.springframework.boot.CommandLineRunner;
+// import org.springframework.context.annotation.Bean;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 public class ImdbApplication {
 
     public static void main(String[] args) {
+        // Arranca la aplicación Spring Boot.
+        // Las comprobaciones de consola se ejecutan desde ComprobacionesConsola.
         SpringApplication.run(ImdbApplication.class, args);
     }
 
-    // Comprueba qué entidades JPA ha reconocido Hibernate al iniciar la aplicación
+    /*
+    // COMPROBACIÓN TEMPORAL:
+    // Permitía comprobar las entidades JPA detectadas por Hibernate
+    // y consultar la estrategia de actualización del esquema (DDL AUTO).
+
     @Bean
     CommandLineRunner comprobarEntidades(EntityManagerFactory emf) {
         return args -> {
@@ -27,10 +36,11 @@ public class ImdbApplication {
 
             System.out.println(
                     "DDL AUTO: " +
-                            emf.getProperties().get("hibernate.hbm2ddl.auto")
+                    emf.getProperties().get("hibernate.hbm2ddl.auto")
             );
 
             System.out.println("==============================================\n");
         };
     }
+    */
 }
