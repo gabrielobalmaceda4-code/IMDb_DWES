@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -13,6 +15,7 @@
     <groupId>es.educastur.givanbr90</groupId>
     <artifactId>imdb_dwes</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+
     <name>imdb_dwes</name>
     <description>Proyecto IMDb_DWES - Entrega 1</description>
 
@@ -21,29 +24,40 @@
     </properties>
 
     <dependencies>
-        <!-- Persistencia y mapeo de entidades mediante JPA -->
+
+        <!-- Spring Data JPA: persistencia y mapeo objeto-relacional -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Controlador JDBC para conectar con MariaDB -->
+        <!-- Driver JDBC para conectar con MariaDB -->
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Dependencias para las pruebas de JPA -->
+        <!-- Lombok: generación automática de código repetitivo -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.48</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Dependencias para pruebas de Spring Data JPA -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
+            <!-- Plugin para compilar y ejecutar la aplicación Spring Boot -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -52,3 +66,4 @@
     </build>
 
 </project>
+
