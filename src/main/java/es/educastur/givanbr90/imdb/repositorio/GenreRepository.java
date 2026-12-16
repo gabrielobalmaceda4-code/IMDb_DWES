@@ -1,6 +1,5 @@
 package es.educastur.givanbr90.imdb.repositorio;
 
-import es.educastur.givanbr90.imdb.modelo.Genre;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

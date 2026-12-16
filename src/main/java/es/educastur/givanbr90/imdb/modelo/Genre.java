@@ -4,37 +4,34 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Género cinematográfico. Tabla existente: genres (creada por imdb_dwes_entidades.sql
+ * con los 16 géneros de los datos: Action, Adventure, ..., War).
+ *
+ * Lado inverso de la relación muchos a muchos con Movie; la tabla intermedia
+ * movies_genres la crea Hibernate a partir de Movie.genres.
+ */
 @Entity
-@Table(name = "genres")
+@Table(
+        name = "genres",
+        // Mismo nombre que la clave única del script, para que Hibernate no cree otra.
+        uniqueConstraints = @UniqueConstraint(name = "uk_genres_name", columnNames = "name"))
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class Genre {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // Nombre del género obligatorio, único y con un máximo de 100 caracteres
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    // Relación muchos a muchos inversa con Movie
-    // Un género puede estar asociado a varias películas
     @ManyToMany(mappedBy = "genres")
-    @ToString.Exclude
     private Set<Movie> movies = new HashSet<>();
-
-    // Constructor para crear géneros a partir de su nombre
-    public Genre(String name) {
-        this.name = name;
-    }
 }
-
-

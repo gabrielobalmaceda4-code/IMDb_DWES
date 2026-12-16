@@ -1,7 +1,6 @@
 package es.educastur.givanbr90.imdb.modelo;
 
-// Define los dos roles disponibles para los usuarios de la aplicación.
+/** Tipo de usuario de la aplicación (no confundir con Role, el papel de un actor). */
 public enum UserRole {
     USER, ADMIN
 }
-

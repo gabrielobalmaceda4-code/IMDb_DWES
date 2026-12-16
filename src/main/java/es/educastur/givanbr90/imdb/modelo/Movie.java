@@ -1,77 +1,76 @@
-
 package es.educastur.givanbr90.imdb.modelo;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
 
-// Entidad que representa una película en la tabla movies.
+/**
+ * Película. Tabla existente: movies (creada por imdb_dwes_entidades.sql).
+ *
+ * Relaciones:
+ *  - Movie *--* Director  -> @ManyToMany; Hibernate crea la tabla intermedia movies_directors.
+ *  - Movie *--* Genre     -> @ManyToMany; Hibernate crea la tabla intermedia movies_genres.
+ *  - Movie 1--* Role      -> lado inverso de la clase asociación Role (reparto).
+ *  - Movie 1--* Comment   -> lado inverso de los comentarios de usuarios.
+ *  - Las listas de usuario (MovieList) apuntan a Movie; Movie no las conoce (unidireccional).
+ *
+ * Las colecciones son Set (no List): así Hibernate genera clave primaria compuesta
+ * en las tablas intermedias, y el INSERT IGNORE del script de relaciones no duplica filas.
+ */
 @Entity
 @Table(name = "movies")
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class Movie {
 
-    // Identificador único generado automáticamente por la base de datos.
+    // Integer (no Long): la columna id existente es int(11). Las claves ajenas que genera
+    // Hibernate deben tener el mismo tipo, o MariaDB rechaza la FK.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // Nombre de la película, obligatorio y con un máximo de 100 caracteres.
-    @Column(nullable = false, length = 100)
+    @Column(length = 100)
     private String name;
 
-    // Año de estreno de la película, obligatorio.
-    @Column(nullable = false)
     private Integer year;
 
-    // Valoración de la película. Puede ser null si no tiene puntuación.
+    // Columna float que puede ser null (Batman Begins, Pirates of the Caribbean): Float, no primitivo.
     private Float rating;
 
-    // URL del cartel de la película, con un máximo de 500 caracteres.
+    // La estrategia de nombres de Spring ya convierte posterUrl en poster_url;
+    // se indica explícitamente para que se vea la correspondencia.
     @Column(name = "poster_url", length = 500)
     private String posterUrl;
 
-    // Relación muchos a muchos con Director.
-    // Una película puede tener varios directores y un director varias películas.
+    // Lado propietario de la relación: aquí se define la tabla intermedia.
     @ManyToMany
     @JoinTable(
             name = "movies_directors",
             joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "director_id")
-    )
-    @ToString.Exclude
+            inverseJoinColumns = @JoinColumn(name = "director_id"))
     private Set<Director> directors = new HashSet<>();
 
-    // Relación muchos a muchos con Genre.
-    // Una película puede pertenecer a varios géneros y un género tener varias películas.
+    // Lado propietario de la relación con Genre.
     @ManyToMany
     @JoinTable(
             name = "movies_genres",
             joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "genre_id")
-    )
-    @ToString.Exclude
+            inverseJoinColumns = @JoinColumn(name = "genre_id"))
     private Set<Genre> genres = new HashSet<>();
 
-    // Relación uno a muchos inversa con Role.
-    // Una película puede tener varios papeles asociados a distintos actores.
-    // CascadeType.REMOVE elimina también los papeles cuando se elimina la película.
+    // Borrado físico de películas: al borrar una Movie, Hibernate borra solo las filas de
+    // movies_genres y movies_directors (las gestiona Movie). Su reparto y sus comentarios se
+    // borran con ella gracias a CascadeType.REMOVE. Las listas no: MovieList es el lado
+    // propietario de movie_lists_movies, así que el servicio quita antes la película de
+    // cada lista que la contenga; si no, la clave ajena impide el borrado.
     @OneToMany(mappedBy = "movie", cascade = CascadeType.REMOVE)
-    @ToString.Exclude
-    private Set<Role> roles = new HashSet<>();
+    private Set<Role> cast = new HashSet<>();
 
-    // Relación uno a muchos inversa con Comment.
-    // Una película puede tener varios comentarios de diferentes usuarios.
-    // CascadeType.REMOVE elimina también los comentarios cuando se elimina la película.
     @OneToMany(mappedBy = "movie", cascade = CascadeType.REMOVE)
-    @ToString.Exclude
     private Set<Comment> comments = new HashSet<>();
 }

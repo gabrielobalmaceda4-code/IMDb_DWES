@@ -4,24 +4,26 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Lista de películas que crea un usuario registrado. Tablas creadas por Hibernate:
+ * movie_lists y movie_lists_movies.
+ *
+ * Puede crearse vacía o a partir del resultado de una búsqueda; en ese caso es una
+ * copia del resultado (no guarda los filtros). Un usuario puede tener varias listas,
+ * pero no dos con el mismo nombre. El Set impide repetir una película en la lista.
+ */
 @Entity
 @Table(
         name = "movie_lists",
-        uniqueConstraints = @UniqueConstraint(
-                name = "uk_movie_lists_user_name",
-                columnNames = {"user_id", "name"}
-        )
-)
+        uniqueConstraints = @UniqueConstraint(name = "uk_list_owner_name", columnNames = {"user_id", "name"}))
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class MovieList {
 
     @Id
@@ -31,39 +33,21 @@ public class MovieList {
     @Column(nullable = false, length = 100)
     private String name;
 
+    // Opcional.
     @Column(length = 500)
     private String description;
 
     @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-    // Relación muchos a uno con User
-    @ManyToOne
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    @ToString.Exclude
-    private User user;
+    private User owner;
 
-    // Relación muchos a muchos unidireccional con Movie
     @ManyToMany
     @JoinTable(
-            name = "movie_list_movies",
-            joinColumns = @JoinColumn(name = "movie_list_id"),
-            inverseJoinColumns = @JoinColumn(name = "movie_id")
-    )
-    @ToString.Exclude
+            name = "movie_lists_movies",
+            joinColumns = @JoinColumn(name = "list_id"),
+            inverseJoinColumns = @JoinColumn(name = "movie_id"))
     private Set<Movie> movies = new HashSet<>();
-
-    public MovieList(String name, String description, User user) {
-        this.name = name;
-        this.description = description;
-        this.user = user;
-    }
-
-    // Establece automáticamente la fecha de creación
-    @PrePersist
-    void alCrear() {
-        if (createdAt == null) {
-            createdAt = LocalDateTime.now();
-        }
-    }
 }
