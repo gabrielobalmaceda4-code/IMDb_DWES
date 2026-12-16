@@ -2,8 +2,11 @@
 package es.educastur.givanbr90.imdb.operaciones;
 
 import lombok.RequiredArgsConstructor;
-import es.educastur.givanbr90.imdb.repositorio.*;
 import org.es.educastur.givanbr90.imdb.model.*;
+import org.es.educastur.givanbr90.imdb.repository.CommentRepository;
+import org.es.educastur.givanbr90.imdb.repository.MovieListRepository;
+import org.es.educastur.givanbr90.imdb.repository.MovieRepository;
+import org.es.educastur.givanbr90.imdb.repository.UserRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 

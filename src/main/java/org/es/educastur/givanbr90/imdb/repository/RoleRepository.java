@@ -1,4 +1,4 @@
-package es.educastur.givanbr90.imdb.repositorio;
+package org.es.educastur.givanbr90.imdb.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
