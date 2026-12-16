@@ -1,4 +1,4 @@
-package es.educastur.givanbr90.imdb;
+package org.es.educastur.givanbr90.imdb;
 
 import jakarta.persistence.EntityManagerFactory;
 import org.springframework.boot.CommandLineRunner;

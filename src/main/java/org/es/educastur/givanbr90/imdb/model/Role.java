@@ -1,4 +1,4 @@
-package es.educastur.givanbr90.imdb.modelo;
+package org.es.educastur.givanbr90.imdb.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;

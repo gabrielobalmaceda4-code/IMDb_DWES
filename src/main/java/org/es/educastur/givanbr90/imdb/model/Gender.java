@@ -1,4 +1,4 @@
-package es.educastur.givanbr90.imdb.modelo;
+package org.es.educastur.givanbr90.imdb.model;
 
 /** Valores almacenados en actors.gender (char(1)). */
 public enum Gender {
