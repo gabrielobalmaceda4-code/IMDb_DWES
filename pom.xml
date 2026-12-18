@@ -38,6 +38,18 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Spring Web MVC: permite crear controladores y gestionar las rutas HTTP -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf: permite utilizar plantillas HTML para mostrar las vistas -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
         <!-- Lombok: generación automática de código repetitivo -->
         <dependency>
             <groupId>org.projectlombok</groupId>
