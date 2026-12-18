@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Fragmentos IMDb</title>
-</head>
-<body>
 
-<!-- Fragmento de la cabeza: recibe el título de cada página y enlaza el CSS -->
+<!-- Fragmento de la cabeza: título, configuración y hoja de estilos -->
 <head th:fragment="cabeza(titulo)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Título dinámico de la página -->
     <title th:text="${titulo}">IMDb</title>
 
-    <!-- Enlace a la hoja de estilos -->
+    <!-- Cargamos la hoja de estilos de la aplicación -->
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 
-<!-- Fragmento de cabecera: muestra el nombre de la aplicación y la navegación -->
+<body>
+
+<!-- Fragmento de cabecera: nombre de la aplicación y navegación -->
 <header th:fragment="cabecera">
     <h1>IMDb</h1>
 
