@@ -1,0 +1,191 @@
+
+/* =====================================================
+   IMDb DWES - Diseño oscuro con detalles rojos y verdes
+   ===================================================== */
+
+/* Variables principales de color */
+:root {
+    --fondo: #0b0d0e;
+    --fondo-secundario: #15191a;
+    --fondo-tarjeta: #1b2021;
+    --rojo: #e50914;
+    --rojo-oscuro: #a80710;
+    --verde: #00e676;
+    --verde-suave: #69f0ae;
+    --blanco: #f5f5f5;
+    --gris: #aeb5b6;
+    --borde: #303738;
+}
+
+/* Configuración general */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--fondo);
+    color: var(--blanco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Cabecera */
+header {
+    background: linear-gradient(90deg, #111414, #240b0d, #111414);
+    border-bottom: 3px solid var(--rojo);
+    padding: 20px 8%;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--rojo);
+    font-size: 2.4rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+nav a:hover {
+    color: var(--blanco);
+}
+
+/* Contenido principal */
+main {
+    width: 84%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Títulos */
+h2 {
+    color: var(--rojo);
+    border-bottom: 2px solid var(--borde);
+    padding-bottom: 10px;
+    margin-top: 25px;
+}
+
+h3 {
+    color: var(--verde);
+    margin-top: 25px;
+}
+
+/* Párrafos y textos */
+p {
+    color: var(--gris);
+}
+
+strong {
+    color: var(--blanco);
+}
+
+/* Listas */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: var(--fondo-secundario);
+    border: 1px solid var(--borde);
+    border-left: 3px solid var(--verde);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 9px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+li:hover {
+    background-color: var(--fondo-tarjeta);
+    border-left-color: var(--rojo);
+}
+
+/* Enlaces */
+a {
+    color: var(--verde);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--rojo);
+    text-decoration: underline;
+}
+
+/* Carteles de películas */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+main img {
+    display: block;
+    max-width: 220px;
+    max-height: 320px;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    margin: 15px 0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Datos destacados */
+time {
+    color: var(--gris);
+}
+
+.edited,
+.editado {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* Pie de página */
+footer {
+    background-color: #111414;
+    border-top: 2px solid var(--rojo);
+    padding: 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer p {
+    color: var(--gris);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Páginas de error */
+body:has(h2:first-child) {
+    min-height: 100vh;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 768px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    li {
+        padding: 10px;
+    }
+}
