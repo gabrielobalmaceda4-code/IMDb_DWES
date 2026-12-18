@@ -1,37 +1,41 @@
-
 /* =====================================================
-   IMDb DWES - Diseño oscuro con detalles rojos y verdes
+   IMDb DWES - Diseño oscuro cinematográfico
+   Catálogo de tres películas por fila
    ===================================================== */
 
-/* Variables principales de color */
+/* Variables de colores */
 :root {
     --fondo: #0b0d0e;
     --fondo-secundario: #15191a;
     --fondo-tarjeta: #1b2021;
     --rojo: #e50914;
-    --rojo-oscuro: #a80710;
     --verde: #00e676;
-    --verde-suave: #69f0ae;
     --blanco: #f5f5f5;
     --gris: #aeb5b6;
     --borde: #303738;
 }
 
-/* Configuración general */
+/* Modelo de caja general */
 * {
     box-sizing: border-box;
 }
 
+/* =====================================================
+   ESTILO GENERAL
+   ===================================================== */
+
 body {
     margin: 0;
-    padding: 0;
     background-color: var(--fondo);
     color: var(--blanco);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
 }
 
-/* Cabecera */
+/* =====================================================
+   CABECERA Y NAVEGACIÓN
+   ===================================================== */
+
 header {
     background: linear-gradient(90deg, #111414, #240b0d, #111414);
     border-bottom: 3px solid var(--rojo);
@@ -52,127 +56,225 @@ nav {
 
 nav a {
     color: var(--verde);
-    text-decoration: none;
     font-weight: bold;
-    margin-right: 20px;
+    text-decoration: none;
+    transition: color 0.25s ease;
 }
 
 nav a:hover {
-    color: var(--blanco);
+    color: var(--rojo);
 }
 
-/* Contenido principal */
+/* =====================================================
+   CONTENIDO PRINCIPAL
+   ===================================================== */
+
 main {
-    width: 84%;
-    max-width: 1200px;
+    width: 90%;
+    max-width: 1300px;
     margin: 35px auto;
 }
 
-/* Títulos */
+/* Título de la sección */
 h2 {
+    color: var(--blanco);
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--rojo);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+/* =====================================================
+   CUADRÍCULA DE PELÍCULAS
+   ===================================================== */
+
+.peliculas-grid {
+    display: grid;
+
+    /* Tres películas por fila */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    /* Separación entre tarjetas */
+    gap: 25px;
+}
+
+/* =====================================================
+   TARJETAS INDIVIDUALES
+   ===================================================== */
+
+.pelicula-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--rojo);
+    border-radius: 10px;
+    overflow: hidden;
+
+    /* Preparamos las animaciones */
+    position: relative;
+    transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
+}
+
+/* Elevación y sombra al pasar el cursor */
+.pelicula-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-top-color: var(--verde);
+
+    box-shadow:
+            0 12px 25px rgba(0, 0, 0, 0.5),
+            0 0 15px rgba(0, 230, 118, 0.18);
+
+    z-index: 2;
+}
+
+/* =====================================================
+   CARTELES DE LAS PELÍCULAS
+   ===================================================== */
+
+.pelicula-cartel {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background-color: #101213;
+
+    /* Animación de zoom */
+    transition: transform 0.4s ease;
+}
+
+/* Ampliación del cartel al pasar el cursor */
+.pelicula-card:hover .pelicula-cartel {
+    transform: scale(1.04);
+}
+
+/* =====================================================
+   INFORMACIÓN DE LAS PELÍCULAS
+   ===================================================== */
+
+.pelicula-info {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    flex-grow: 1;
+}
+
+/* Posición en el ranking */
+.pelicula-posicion {
     color: var(--rojo);
-    border-bottom: 2px solid var(--borde);
-    padding-bottom: 10px;
-    margin-top: 25px;
+    font-size: 0.85rem;
+    font-weight: bold;
 }
 
-h3 {
+/* Título de la película */
+.pelicula-info h3 {
+    margin: 5px 0 10px;
+    font-size: 1.15rem;
+    min-height: 55px;
+}
+
+/* Enlace del título */
+.pelicula-info h3 a {
+    color: var(--blanco);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+/* Cambio de color al pasar el cursor */
+.pelicula-card:hover .pelicula-info h3 a {
     color: var(--verde);
-    margin-top: 25px;
 }
 
-/* Párrafos y textos */
-p {
+/* Año y valoración */
+.pelicula-info p {
+    margin: 5px 0;
     color: var(--gris);
 }
 
-strong {
-    color: var(--blanco);
+/* =====================================================
+   VALORACIÓN DE LAS PELÍCULAS
+   ===================================================== */
+
+.pelicula-valoracion {
+    margin-top: auto !important;
+    padding-top: 10px;
+    border-top: 1px solid var(--borde);
 }
 
-/* Listas */
-ul {
-    list-style: none;
-    padding: 0;
+/* Nota de la película */
+.nota {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 1.1rem;
+    font-weight: bold;
+
+    /* Animación de la nota */
+    transition: transform 0.25s ease;
 }
 
-li {
+/* La nota aumenta ligeramente al pasar el cursor */
+.pelicula-card:hover .nota {
+    transform: scale(1.12);
+}
+
+/* =====================================================
+   MENSAJE SIN PELÍCULAS
+   ===================================================== */
+
+.mensaje-vacio {
+    color: var(--gris);
+    padding: 20px;
     background-color: var(--fondo-secundario);
-    border: 1px solid var(--borde);
-    border-left: 3px solid var(--verde);
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin-bottom: 9px;
-    transition: background-color 0.2s, border-color 0.2s;
+    border-left: 3px solid var(--rojo);
 }
 
-li:hover {
-    background-color: var(--fondo-tarjeta);
-    border-left-color: var(--rojo);
-}
+/* =====================================================
+   ENLACES GENERALES
+   ===================================================== */
 
-/* Enlaces */
 a {
     color: var(--verde);
-    text-decoration: none;
-    transition: color 0.2s;
 }
 
 a:hover {
     color: var(--rojo);
-    text-decoration: underline;
 }
 
-/* Carteles de películas */
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-}
+/* =====================================================
+   PIE DE PÁGINA
+   ===================================================== */
 
-main img {
-    display: block;
-    max-width: 220px;
-    max-height: 320px;
-    object-fit: cover;
-    border: 1px solid var(--borde);
-    margin: 15px 0;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
-}
-
-/* Datos destacados */
-time {
-    color: var(--gris);
-}
-
-.edited,
-.editado {
-    color: var(--verde);
-    font-weight: bold;
-}
-
-/* Pie de página */
 footer {
     background-color: #111414;
     border-top: 2px solid var(--rojo);
     padding: 20px;
-    text-align: center;
     margin-top: 50px;
+    text-align: center;
 }
 
 footer p {
     color: var(--gris);
     margin: 0;
-    font-size: 0.9rem;
 }
 
-/* Páginas de error */
-body:has(h2:first-child) {
-    min-height: 100vh;
+/* =====================================================
+   DISEÑO RESPONSIVE
+   ===================================================== */
+
+/* Tablets: dos películas por fila */
+@media (max-width: 900px) {
+
+    .peliculas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* Adaptación a móviles */
-@media (max-width: 768px) {
+/* Móviles: una película por fila */
+@media (max-width: 600px) {
+
     header {
         padding: 18px 5%;
     }
@@ -182,10 +284,35 @@ body:has(h2:first-child) {
     }
 
     main {
-        width: 90%;
+        width: 92%;
     }
 
-    li {
-        padding: 10px;
+    .peliculas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pelicula-cartel {
+        height: 300px;
+    }
+}
+
+/* =====================================================
+   ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pelicula-card,
+    .pelicula-cartel,
+    .pelicula-info h3 a,
+    .nota,
+    nav a {
+        transition: none;
+    }
+
+    .pelicula-card:hover,
+    .pelicula-card:hover .pelicula-cartel,
+    .pelicula-card:hover .nota {
+        transform: none;
     }
 }
