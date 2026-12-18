@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Error 400 - Solicitud incorrecta')}">
+    <title>Error 400 - IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Mensaje principal del error 400 -->
+    <h2>Error 400 - Solicitud incorrecta</h2>
+
+    <!-- Mensaje explicativo del error -->
+    <p th:if="${mensaje != null}" th:text="${mensaje}">
+        La solicitud contiene un parámetro incorrecto.
+    </p>
+
+    <p th:if="${mensaje == null}">
+        Los datos de la solicitud no tienen un formato válido.
+    </p>
+
+    <!-- Enlace para regresar a la página principal -->
+    <a th:href="@{/}">Volver a la portada</a>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

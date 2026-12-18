@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Error 404 - Página no encontrada')}">
+    <title>Error 404 - IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Mensaje principal del error 404 -->
+    <h2>Error 404 - Página no encontrada</h2>
+
+    <!-- Mostramos el mensaje recibido desde el controlador -->
+    <p th:if="${mensaje != null}" th:text="${mensaje}">
+        No se ha encontrado el recurso solicitado.
+    </p>
+
+    <!-- Mensaje genérico cuando no existe una ruta -->
+    <p th:if="${mensaje == null}">
+        La página que buscas no existe o no está disponible.
+    </p>
+
+    <!-- Enlace para regresar a la página principal -->
+    <a th:href="@{/}">Volver a la portada</a>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>
