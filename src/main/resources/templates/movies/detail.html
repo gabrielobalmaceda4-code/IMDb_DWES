@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Detalle de película - IMDb')}">
+    <title>IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Información principal de la película -->
+    <h2 th:text="${movie.name}">Nombre de la película</h2>
+
+    <!-- Cartel de la película -->
+    <img th:src="${movie.posterUrl}"
+         th:alt="${'Cartel de ' + movie.name}"
+         width="200">
+
+    <!-- Año de estreno -->
+    <p>
+        Año:
+        <span th:text="${movie.year}">2026</span>
+    </p>
+
+    <!-- Nota de la película -->
+    <p>
+        Nota:
+        <span th:if="${movie.rating != null}"
+              th:text="${movie.rating}">8.5</span>
+        <span th:if="${movie.rating == null}">Sin nota</span>
+    </p>
+
+    <!-- Géneros de la película -->
+    <section>
+        <h3>Géneros</h3>
+
+        <ul>
+            <li th:each="genre : ${movie.genres}"
+                th:text="${genre}">Género</li>
+        </ul>
+    </section>
+
+    <!-- Directores de la película -->
+    <section>
+        <h3>Directores</h3>
+
+        <ul>
+            <li th:each="director : ${movie.directors}">
+                <a th:href="@{/directors/{id}(id=${director.id})}"
+                   th:text="${director.firstName + ' ' + director.lastName}">
+                    Nombre del director
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Reparto de la película -->
+    <section>
+        <h3>Reparto</h3>
+
+        <ul>
+            <li th:each="role : ${movie.cast}">
+
+                <!-- Enlace a la ficha del actor -->
+                <a th:href="@{/actors/{id}(id=${role.actorId})}"
+                   th:text="${role.firstName + ' ' + role.lastName}">
+                    Nombre del actor
+                </a>
+
+                <!-- Nombre del personaje interpretado -->
+                <span th:if="${role.characterName != null}"
+                      th:text="${' - ' + role.characterName}">
+                        - Personaje
+                    </span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Comentarios de los usuarios -->
+    <section>
+        <h3>Comentarios</h3>
+
+        <!-- Mostramos un mensaje si no existen comentarios -->
+        <p th:if="${#lists.isEmpty(movie.comments)}">
+            Esta película todavía no tiene comentarios.
+        </p>
+
+        <!-- Recorremos los comentarios de la película -->
+        <article th:each="comment : ${movie.comments}">
+
+            <!-- Autor del comentario -->
+            <h4 th:text="${comment.authorUsername}">
+                Nombre de usuario
+            </h4>
+
+            <!-- Texto del comentario -->
+            <p th:text="${comment.text}">
+                Texto del comentario
+            </p>
+
+            <!-- Fecha de publicación -->
+            <p>
+                Publicado:
+                <span th:text="${#temporals.format(comment.createdAt, 'dd/MM/yyyy HH:mm')}">
+                        18/12/2026 10:00
+                    </span>
+            </p>
+
+            <!-- Indicamos si el comentario ha sido editado -->
+            <p th:if="${comment.edited}">
+                Editado
+            </p>
+
+        </article>
+    </section>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

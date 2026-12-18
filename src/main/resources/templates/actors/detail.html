@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Detalle de actor - IMDb')}">
+    <title>IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Nombre completo del actor -->
+    <h2 th:text="${actor.firstName + ' ' + actor.lastName}">
+        Nombre del actor
+    </h2>
+
+    <!-- Género del actor -->
+    <p>
+        Género:
+        <span th:text="${actor.gender}">M</span>
+    </p>
+
+    <!-- Películas en las que ha participado -->
+    <section>
+        <h3>Películas</h3>
+
+        <!-- Comprobamos si el actor tiene películas -->
+        <p th:if="${#lists.isEmpty(actor.movies)}">
+            Este actor todavía no tiene películas registradas.
+        </p>
+
+        <!-- Recorremos las películas del actor -->
+        <ul>
+            <li th:each="movie : ${actor.movies}">
+
+                <!-- Enlace a la ficha de la película -->
+                <a th:href="@{/movies/{id}(id=${movie.movieId})}"
+                   th:text="${movie.name}">
+                    Nombre de la película
+                </a>
+
+                <!-- Año de estreno -->
+                <span th:text="${' (' + movie.year + ')'}">
+                        (2026)
+                    </span>
+
+                <!-- Personaje interpretado -->
+                <span th:if="${movie.characterName != null}"
+                      th:text="${' - ' + movie.characterName}">
+                        - Personaje
+                    </span>
+
+            </li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

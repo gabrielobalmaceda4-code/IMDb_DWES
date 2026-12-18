@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Detalle de lista - IMDb')}">
+    <title>IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Nombre de la lista -->
+    <h2 th:text="${list.name}">Nombre de la lista</h2>
+
+    <!-- Descripción de la lista -->
+    <p th:if="${list.description != null}"
+       th:text="${list.description}">
+        Descripción de la lista
+    </p>
+
+    <!-- Propietario de la lista -->
+    <p>
+        Creada por:
+        <span th:text="${list.ownerUsername}">Usuario</span>
+    </p>
+
+    <!-- Fecha de creación -->
+    <p>
+        Fecha de creación:
+        <span th:text="${#temporals.format(list.createdAt, 'dd/MM/yyyy HH:mm')}">
+                18/12/2026 10:00
+            </span>
+    </p>
+
+    <!-- Películas incluidas en la lista -->
+    <section>
+        <h3>Películas de la lista</h3>
+
+        <!-- Mensaje cuando la lista no contiene películas -->
+        <p th:if="${#lists.isEmpty(list.movies)}">
+            Esta lista todavía no contiene películas.
+        </p>
+
+        <!-- Recorremos las películas de la lista -->
+        <ul>
+            <li th:each="movie : ${list.movies}">
+
+                <!-- Enlace a la ficha de la película -->
+                <a th:href="@{/movies/{id}(id=${movie.id})}"
+                   th:text="${movie.name}">
+                    Nombre de la película
+                </a>
+
+                <!-- Año de estreno -->
+                <span th:text="${' (' + movie.year + ')'}">
+                        (2026)
+                    </span>
+
+                <!-- Nota de la película -->
+                <span th:if="${movie.rating != null}"
+                      th:text="${' - Nota: ' + movie.rating}">
+                        - Nota: 8.5
+                    </span>
+
+                <span th:if="${movie.rating == null}">
+                        - Sin nota
+                    </span>
+
+            </li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

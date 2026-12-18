@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Portada - IMDb')}">
+    <title>IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+    <h2>Películas mejor valoradas</h2>
+
+    <!-- Comprobamos si existen películas para mostrar -->
+    <div th:if="${not #lists.isEmpty(movies)}">
+
+        <!-- Recorremos las películas recibidas desde HomeController -->
+        <article th:each="movie : ${movies}">
+
+            <!-- Enlazamos el título con la ficha de la película -->
+            <h3>
+                <a th:href="@{/movies/{id}(id=${movie.id})}"
+                   th:text="${movie.name}">Nombre de la película</a>
+            </h3>
+
+            <!-- Mostramos el cartel de la película -->
+            <img th:src="${movie.posterUrl}"
+                 th:alt="${'Cartel de ' + movie.name}"
+                 width="150">
+
+            <!-- Mostramos el año de estreno -->
+            <p>
+                Año:
+                <span th:text="${movie.year}">2026</span>
+            </p>
+
+            <!-- Mostramos la nota o indicamos que no tiene -->
+            <p>
+                Nota:
+                <span th:if="${movie.rating != null}"
+                      th:text="${movie.rating}">8.5</span>
+                <span th:if="${movie.rating == null}">Sin nota</span>
+            </p>
+
+        </article>
+    </div>
+
+    <!-- Mensaje cuando no hay películas disponibles -->
+    <p th:if="${#lists.isEmpty(movies)}">
+        No hay películas disponibles.
+    </p>
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

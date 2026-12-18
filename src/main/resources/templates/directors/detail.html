@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Detalle de director - IMDb')}">
+    <title>IMDb</title>
+</head>
+<body>
+
+<!-- Cabecera común de la aplicación -->
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main>
+
+    <!-- Nombre completo del director -->
+    <h2 th:text="${director.firstName + ' ' + director.lastName}">
+        Nombre del director
+    </h2>
+
+    <!-- Películas dirigidas -->
+    <section>
+        <h3>Películas dirigidas</h3>
+
+        <!-- Comprobamos si el director tiene películas -->
+        <p th:if="${#lists.isEmpty(director.movies)}">
+            Este director todavía no tiene películas registradas.
+        </p>
+
+        <!-- Recorremos las películas del director -->
+        <ul>
+            <li th:each="movie : ${director.movies}">
+
+                <!-- Enlace a la ficha de la película -->
+                <a th:href="@{/movies/{id}(id=${movie.id})}"
+                   th:text="${movie.name}">
+                    Nombre de la película
+                </a>
+
+                <!-- Año de estreno -->
+                <span th:text="${' (' + movie.year + ')'}">
+                        (2026)
+                    </span>
+
+                <!-- Nota de la película -->
+                <span th:if="${movie.rating != null}"
+                      th:text="${' - Nota: ' + movie.rating}">
+                        - Nota: 8.5
+                    </span>
+
+                <span th:if="${movie.rating == null}">
+                        - Sin nota
+                    </span>
+
+            </li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- Pie de página común de la aplicación -->
+<footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>
