@@ -1,16 +1,21 @@
 package org.es.educastur.givanbr90.imdb.repository;
 
+import org.es.educastur.givanbr90.imdb.model.Comment;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-// Repositorio para consultar y gestionar los comentarios
+/**
+ * Repositorio para consultar y gestionar los comentarios.
+ */
 public interface CommentRepository extends JpaRepository<Comment, Long> {
 
-    // 5.3b: Obtiene los comentarios de una película
-    // Ordenados desde el más reciente hasta el más antiguo
+    // Busca los comentarios de una película concreta,
+    // ordenados desde el más reciente hasta el más antiguo.
     List<Comment> findByMovieIdOrderByCreatedAtDesc(Integer movieId);
 
-    // Elimina todos los comentarios pertenecientes a un usuario
-    void deleteByUserId(Long userId);
+    // Elimina todos los comentarios pertenecientes a un usuario concreto.
+    void deleteByAuthorId(Long userId);
+
 }
+
